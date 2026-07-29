@@ -1,0 +1,250 @@
+/* ===== VIN CARD ===== */
+.vin-card {
+  background: var(--white);
+  border-radius: 1.5rem;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s ease;
+  border: 1px solid var(--gray-200);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.vin-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-xl), var(--shadow-wine);
+  border-color: var(--primary-light);
+}
+
+/* Image */
+.vin-card-image {
+  height: 220px;
+  position: relative;
+  overflow: hidden;
+  /* Fond blanc uniforme pour que toutes les bouteilles se détachent proprement */
+  background: #ffffff; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vin-card-image img {
+  width: 100%;
+  height: 100%;
+  /* 🛠️ CHANGEMENT ICI : contain au lieu de cover pour voir la bouteille en entier */
+  object-fit: contain;
+  /* Petit espacement interne pour éviter que le goulot ne colle au bord supérieur */
+  padding: 0.5rem; 
+  transition: transform 0.5s ease;
+}
+
+.vin-card:hover .vin-card-image img {
+ transform: scale(1.05);
+}
+
+.image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  background: linear-gradient(135deg, var(--primary-light), var(--primary));
+  color: var(--white);
+}
+
+/* Catégorie */
+.vin-card-category {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: var(--white);
+  padding: 0.5rem 1rem;
+  border-radius: 2rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--primary);
+  box-shadow: var(--shadow-md);
+  border: 2px solid var(--accent);
+  z-index: 10;
+  backdrop-filter: blur(4px);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* Contenu */
+.vin-card-content {
+  padding: 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.vin-card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--gray-800);
+  margin-bottom: 0.75rem;
+  font-family: var(--font-serif);
+  line-height: 1.4;
+}
+
+.vin-card-description {
+  font-size: 0.9rem;
+  color: var(--gray-600);
+  margin-bottom: 1rem;
+  line-height: 1.6;
+  flex: 1;
+}
+
+/* Footer */
+.vin-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--gray-200);
+}
+
+.vin-card-price {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: rgb(247, 179, 7);
+  font-family: var(--font-serif);
+}
+
+.vin-card-stock {
+  padding: 0.35rem 1rem;
+  border-radius: 2rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.vin-card-stock.normal {
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.vin-card-stock.faible {
+  background: rgba(245, 158, 11, 0.1);
+  color: #f59e0b;
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.vin-card-stock.rupture {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+/* Actions */
+.vin-card-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.action-btn {
+  padding: 0.5rem;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+.action-btn svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.edit-btn {
+  color: green;
+  background: rgba(114, 47, 55, 0.1);
+}
+
+.edit-btn:hover {
+  background: rgba(114, 47, 55, 0.2);
+  transform: scale(1.1);
+}
+
+.delete-btn {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.delete-btn:hover {
+  background: rgba(239, 68, 68, 0.2);
+  transform: scale(1.1);
+}
+
+/* Animation d'entrée */
+.vin-card {
+  animation: cardAppear 0.5s ease-out;
+  animation-fill-mode: both;
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.vin-card:nth-child(1) { animation-delay: 0.1s; }
+.vin-card:nth-child(2) { animation-delay: 0.2s; }
+.vin-card:nth-child(3) { animation-delay: 0.3s; }
+.vin-card:nth-child(4) { animation-delay: 0.4s; }
+.vin-card:nth-child(5) { animation-delay: 0.5s; }
+.vin-card:nth-child(6) { animation-delay: 0.6s; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .vin-card-image {
+    height: 180px;
+  }
+
+  .vin-card-title {
+    font-size: 1.1rem;
+  }
+
+  .vin-card-price {
+    font-size: 1.2rem;
+  }
+}
+
+/* Mode sombre */
+@media (prefers-color-scheme: dark) {
+  .vin-card {
+    background: var(--gray-800);
+    border-color: var(--gray-700);
+  }
+
+  .vin-card-title {
+    color: var(--white);
+  }
+
+  .vin-card-description {
+    color: var(--gray-400);
+  }
+
+  .vin-card-footer {
+    border-top-color: var(--gray-700);
+  }
+
+  .vin-card-category {
+    background: var(--gray-800);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+}

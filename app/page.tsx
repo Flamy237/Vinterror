@@ -3,7 +3,7 @@
 
 import {useSearchParams, useRouter} from 'next/navigation';
 import Modal from './modal';
-
+import { Suspense } from 'react'
 import Head from 'next/head';
 import Header from './Header';
 import HeroSection from './HeroSection';
@@ -15,8 +15,9 @@ import ARSection from './ARSection';
 import SubscribeSection from './suscribeSection';
 import Footer from './Footer';
 import './globals.css';
-
+export const dynamic = 'force-dynamic';
 export default function Home() {
+
   // Gestion de la modale de politique de confidentialité
   const searchParams = useSearchParams ();
   const router = useRouter ();
@@ -27,6 +28,7 @@ export default function Home() {
   };
 
   return (
+    <Suspense fallback={<div>Chargement...</div>}>
     <>
       <Head>
         <title>VinTerror Monstres Universels – Ils sont vivants!</title>
@@ -80,6 +82,8 @@ export default function Home() {
       )}
 
       <Footer />
+      
     </>
+    </Suspense>
   );
 }

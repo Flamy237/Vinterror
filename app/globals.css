@@ -2847,9 +2847,8 @@ text-align: center;
 }
 
 /* Hero Section */
-.hero-sections {
-  background: linear-gradient(rgba(44, 24, 16, 0.85), rgba(44, 24, 16, 0.9)),
-              url('/images/cameroun-bg.jpg');
+.hero-section {
+  background: url('/assets/images/ACCUIEL.jpg');
   background-size: cover;
   background-position: center;
   min-height: 60vh;
