@@ -144,6 +144,7 @@ const ShopAllPage = () => {
                                 <a href="/bottle" className="insider-button">
                                     PLONGEZ DANS L'EXPERIENCE
                                 </a>
+                                
                             </div>
                         </div>
                     </aside>

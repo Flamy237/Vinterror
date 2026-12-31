@@ -4,7 +4,6 @@
 import { Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Modal from './modal';
-
 import Head from 'next/head';
 import Header from './Header';
 import HeroSection from './HeroSection';
@@ -16,13 +15,14 @@ import ARSection from './ARSection';
 import SubscribeSection from './suscribeSection';
 import Footer from './Footer';
 import './globals.css';
-
 // ✅ CORRECTION : useSearchParams doit être dans un composant séparé
 // enveloppé dans <Suspense> — obligatoire dans Next.js 15 même avec 'use client'
 function PrivacyModal() {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const isPrivacyModalOpen = searchParams.get('modal') === 'privacy';
+
+
+ const isPrivacyModalOpen = searchParams.get('modal') === 'privacy';
 
   const closeModal = () => {
     router.push('/', { scroll: false });
@@ -59,6 +59,7 @@ function PrivacyModal() {
 
 export default function Home() {
   return (
+    <Suspense fallback={<div>Chargement...</div>}>
     <>
       <Head>
         <title>VinTerror Monstres Universels – Ils sont vivants!</title>
@@ -81,6 +82,8 @@ export default function Home() {
       </Suspense>
 
       <Footer />
+      
     </>
+    </Suspense>
   );
 }
