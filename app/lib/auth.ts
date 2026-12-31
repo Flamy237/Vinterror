@@ -58,7 +58,8 @@ export async function getUserByEmail(email: string): Promise<(Utilisateur & { ro
     
     return clients && clients.length > 0 ? (clients[0] as Utilisateur & { role: string }) : null;
   } catch (error) {
-    console.error('Erreur getUserByEmail:', error);
+    //j'ai modifier r//
+    console.error('Erreu getUserByEmail:', error);
     return null;
   }
 }
